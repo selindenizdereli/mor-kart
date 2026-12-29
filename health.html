@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a0e3b">
+<title>Mor Kart</title>
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/fraunces-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/fraunces-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    --plum: #2a0e3b;
+    --plum-2: #3d1754;
+    --violet: #6a2c9c;
+    --lilac: #d9c8ec;
+    --mist: #f6f1fa;
+    --ink: #24122f;
+    --muted: #6d5a7a;
+    --rule: #ebe1f2;
+    --red: #d7263d;
+    --red-deep: #b01c30;
+    --green: #128c4a;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--plum); }
+  body {
+    margin: 0; min-height: 100svh;
+    background: var(--plum); color: var(--ink);
+    font: 16px/1.45 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid #f5c84c; outline-offset: 3px; }
+
+  /* ---------- Üst alan ---------- */
+  .top {
+    position: relative; overflow: hidden;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 64px;
+    color: #fff;
+    background:
+      radial-gradient(120% 90% at 110% -10%, #5a2380 0%, transparent 55%),
+      var(--plum);
+  }
+  .exit {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; max-width: 448px; margin: 0 auto; min-height: 60px;
+    border-radius: 999px;
+    background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 1.15rem; letter-spacing: .01em;
+    box-shadow: 0 6px 18px -6px rgba(215, 38, 61, .7);
+  }
+  .exit:active { background: var(--red-deep); }
+  .exit svg { width: 20px; height: 20px; }
+  .exit-hint {
+    max-width: 448px; margin: 8px auto 0; text-align: center;
+    font-size: .8rem; color: var(--lilac);
+  }
+  .hello { max-width: 448px; margin: 34px auto 0; }
+  .hello h1 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2.6rem, 12vw, 3.4rem); line-height: 1.02;
+    letter-spacing: -.02em;
+    font-variation-settings: "opsz" 144;
+  }
+  .hello p { margin: 12px 0 0; color: var(--lilac); font-size: 1rem; max-width: 30ch; }
+
+  /* ---------- Hat listesi ---------- */
+  .sheet {
+    position: relative; margin-top: -32px;
+    background: var(--mist);
+    border-radius: 28px 28px 0 0;
+    min-height: calc(100svh - 200px);
+    padding: 8px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .lines { max-width: 448px; margin: 0 auto; list-style: none; padding: 0; }
+  .line { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .line:last-child { border-bottom: 0; }
+  .line h2 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.1;
+    letter-spacing: -.01em; color: var(--plum);
+    font-variation-settings: "opsz" 48;
+  }
+  .line p { margin: 4px 0 14px; color: var(--muted); font-size: .92rem; max-width: 40ch; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .act {
+    flex: 1 1 0; min-width: 132px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 16px; border-radius: 14px;
+    background: var(--violet); color: #fff; text-decoration: none;
+    font-weight: 650; font-size: 1rem;
+  }
+  .act:active { filter: brightness(.86); }
+  .act svg { width: 19px; height: 19px; flex: none; }
+  .act.ghost { background: #fff; color: var(--violet); box-shadow: inset 0 0 0 1.5px var(--lilac); }
+  .act.green { background: var(--green); }
+  .act.red { background: var(--red); }
+
+  .line.urgent h2 { color: var(--red-deep); }
+
+  .hello .safe {
+    display: flex; align-items: flex-start; gap: 8px; max-width: none;
+    margin-top: 16px; font-size: .88rem; color: #fff;
+  }
+  .safe svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--lilac); }
+
+  details { margin-top: 12px; }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 44px; cursor: pointer; list-style: none;
+    font-weight: 600; font-size: .95rem; color: var(--violet);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; }
+  details[open] > summary::after { content: "\2212"; }
+  summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+  .line details p { margin: 0 0 8px; color: var(--ink); }
+  .friend {
+    max-width: 448px; margin: 4px auto 24px; padding: 8px 18px;
+    background: #fff; border-radius: 18px;
+  }
+  .friend ul { margin: 4px 0 12px; padding-left: 20px; font-size: .95rem; }
+  .friend li { margin-bottom: 8px; }
+
+  .lang { max-width: 448px; margin: 12px auto 0; text-align: right; }
+  .lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: .92rem; font-weight: 600; color: #fff; }
+  .lang + .hello { margin-top: 6px; }
+  .more {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    max-width: 448px; margin: 0 auto 24px; min-height: 60px; padding: 8px 18px;
+    background: #fff; border-radius: 18px; color: var(--violet);
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+  }
+  .more svg { width: 18px; height: 18px; flex: none; }
+  .friend { margin-bottom: 12px; }
+
+  .group { max-width: 448px; margin: 28px auto 0; font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.15; color: var(--plum); }
+  .group.now { color: var(--red-deep); margin-top: 16px; }
+  .topic { max-width: 448px; margin: 12px auto 0; padding: 8px 18px; background: #fff; border-radius: 18px; }
+  .topic summary { font-size: 1.02rem; min-height: 48px; }
+  .topic ul { margin: 4px 0 12px; padding-left: 20px; font-size: .95rem; }
+  .topic li { margin-bottom: 8px; }
+  .topic .src { margin: 0 0 12px; font-size: .84rem; color: var(--muted); }
+  .topic .src a { color: var(--violet); }
+  .back { margin: 28px auto 24px; background: var(--violet); color: #fff; justify-content: center; }
+
+  footer {
+    max-width: 448px; margin: 8px auto 0; padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: .82rem; color: var(--muted);
+  }
+  footer p { margin: 0 0 6px; }
+  footer .project { margin-top: 12px; font-family: var(--serif); font-size: .95rem; color: var(--violet); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hello h1 { animation: rise .5s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="exit" id="exit" href="https://www.google.com/" rel="noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    Quick exit
+  </a>
+  <p class="exit-hint">Tap to leave this page at once and open Google.</p>
+
+  <p class="lang"><a href="saglik.html" lang="tr" hreflang="tr">Türkçe</a></p>
+
+  <div class="hello">
+    <h1>Your health matters.</h1>
+    <p>Short facts, each with its source below.</p>
+  </div>
+</header>
+
+<main class="sheet">
+  <h2 class="group now">See a doctor without waiting</h2>
+  <details class="topic">
+    <summary>If you were strangled</summary>
+    <ul>
+      <li>Go to a hospital emergency department, even if there are no marks and you feel fine.</li>
+      <li>Headache, dizziness, voice changes and trouble swallowing can start hours later.</li>
+      <li>If you are struggling to breathe, call 112.</li>
+    </ul>
+    <p class="src">Source: <a href="https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/" rel="noreferrer">Gloucestershire Hospitals NHS</a></p>
+  </details>
+  <details class="topic">
+    <summary>After unprotected sex</summary>
+    <ul>
+      <li>Emergency contraception works within 5 days. The sooner, the more effective.</li>
+      <li>The morning-after pill is sold in pharmacies (eczane) without a prescription. Ask a pharmacist or doctor which one suits you.</li>
+      <li>It does not end an existing pregnancy.</li>
+    </ul>
+    <p class="src">Source: <a href="https://www.who.int/news-room/fact-sheets/detail/emergency-contraception" rel="noreferrer">World Health Organization</a>, <a href="https://www.gov.uk/government/publications/turkey-information-for-victims-of-rape-and-sexual-assault/turkey-information-for-victims-of-rape-and-sexual-assault" rel="noreferrer">GOV.UK guide to Türkiye</a></p>
+  </details>
+
+  <h2 class="group">Regular check-ups</h2>
+  <details class="topic">
+    <summary>Cervical cancer screening</summary>
+    <ul>
+      <li>In Türkiye, women aged 30-65 can have a free HPV test every 5 years.</li>
+      <li>Go to a family health centre (ASM), a cancer screening centre (KETEM) or a Healthy Life Centre.</li>
+      <li>If you bleed between periods or after sex, don't wait for screening. See a doctor.</li>
+    </ul>
+    <p class="src">Source: <a href="https://webdosya.csb.gov.tr/v2/tekirdag/2026/01/Serviks-Rahim_Agzi-_Kanseri-Fark-ndal-k-bilgi-Notu-2026-20260107140743.pdf" rel="noreferrer">Cancer Department information note, 2026 (Turkish)</a></p>
+  </details>
+  <details class="topic">
+    <summary>Breast health</summary>
+    <ul>
+      <li>From age 20, check your breasts yourself once a month.</li>
+      <li>From 40 to 69, an examination and a mammogram are advised every two years. They are free at KETEM centres.</li>
+      <li>See a doctor if you notice a lump, a change in shape or nipple discharge.</li>
+    </ul>
+    <p class="src">Source: <a href="https://halksagligi.hacettepe.edu.tr/duyurular/halkayonelik/memesagligi2025.pdf" rel="noreferrer">Hacettepe University Public Health, 2025 (Turkish)</a></p>
+  </details>
+  <details class="topic">
+    <summary>Period pain</summary>
+    <ul>
+      <li>A hot water bottle, a warm shower and gentle movement can ease the pain.</li>
+      <li>See a doctor if pain stops your daily life, keeps getting worse, or you bleed between periods.</li>
+      <li>If the pain is severe and painkillers don't help, don't wait.</li>
+    </ul>
+    <p class="src">Source: <a href="https://www.nhs.uk/symptoms/period-pain/" rel="noreferrer">NHS, United Kingdom</a></p>
+  </details>
+
+  <a class="more back" href="en.html">Back to the support lines</a>
+
+  <footer>
+    <p>This is general information and does not replace a medical examination. If you have symptoms, see a doctor. Last checked: December 2026.</p>
+    <p class="project">Mor Kart (Purple Card), a volunteering project at İstanbul Gedik University</p>
+  </footer>
+</main>
+
+<script>
+  // Hızlı çıkış: geçmişte iz bırakmadan (replace) masum bir siteye git.
+  function quickExit(e) {
+    if (e) e.preventDefault();
+    document.body.style.display = 'none';
+    location.replace('https://www.google.com/search?q=weather');
+  }
+  document.getElementById('exit').addEventListener('click', quickExit);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') quickExit(e); });
+</script>
+</body>
+</html>

@@ -114,6 +114,42 @@
 
   .line.urgent h2 { color: var(--red-deep); }
 
+  .hello .safe {
+    display: flex; align-items: flex-start; gap: 8px; max-width: none;
+    margin-top: 16px; font-size: .88rem; color: #fff;
+  }
+  .safe svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--lilac); }
+
+  details { margin-top: 12px; }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 44px; cursor: pointer; list-style: none;
+    font-weight: 600; font-size: .95rem; color: var(--violet);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; }
+  details[open] > summary::after { content: "\2212"; }
+  summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+  .line details p { margin: 0 0 8px; color: var(--ink); }
+  .friend {
+    max-width: 448px; margin: 4px auto 24px; padding: 8px 18px;
+    background: #fff; border-radius: 18px;
+  }
+  .friend ul { margin: 4px 0 12px; padding-left: 20px; font-size: .95rem; }
+  .friend li { margin-bottom: 8px; }
+
+  .lang { max-width: 448px; margin: 12px auto 0; text-align: right; }
+  .lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: .92rem; font-weight: 600; color: #fff; }
+  .lang + .hello { margin-top: 6px; }
+  .more {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    max-width: 448px; margin: 0 auto 24px; min-height: 60px; padding: 8px 18px;
+    background: #fff; border-radius: 18px; color: var(--violet);
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+  }
+  .more svg { width: 18px; height: 18px; flex: none; }
+  .friend { margin-bottom: 12px; }
+
   footer {
     max-width: 448px; margin: 8px auto 0; padding-top: 18px;
     border-top: 1px solid var(--rule);
@@ -137,9 +173,15 @@
   </a>
   <p class="exit-hint">Dokunduğunda bu sayfa hemen kapanır ve Google açılır.</p>
 
+  <p class="lang"><a href="en.html" lang="en" hreflang="en">English</a></p>
+
   <div class="hello">
     <h1>Yalnız değilsin.</h1>
-    <p>Aşağıdaki hatlar ücretsiz ve gizli. Bir dokunuşla ulaşabilirsin.</p>
+    <p>Bir dokunuşla destek alabilirsin.</p>
+    <p class="safe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span>Bu sayfa adını sormaz, konumunu istemez, çerez kullanmaz.</span>
+    </p>
   </div>
 </header>
 
@@ -158,17 +200,22 @@
 
     <li class="line">
       <h2>ALO 183</h2>
-      <p>Aile ve Sosyal Hizmetler Bakanlığı destek hattı, 7/24. Konuşamıyorsan WhatsApp'tan yazabilirsin.</p>
+      <p>Aile ve Sosyal Hizmetler Bakanlığı destek hattı. Ücretsiz, 7/24. Konuşamıyorsan WhatsApp'a bas, mesajın hazır gelir. Sen göndermeden gitmez.</p>
       <div class="actions">
         <a class="act" href="tel:183">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
           183'ü ara
         </a>
-        <a class="act green" href="https://wa.me/905011830183" rel="noreferrer">
+        <a class="act green" href="https://wa.me/905011830183?text=Merhaba%2C%20%C5%9Fiddet%20g%C3%B6r%C3%BCyorum.%20%C5%9Eu%20an%20konu%C5%9Fam%C4%B1yorum%2C%20yazarak%20destek%20almak%20istiyorum." rel="noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.13 3.65c1.54.67 2.15.72 2.92.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.07-.1-.22-.16-.47-.28z"/></svg>
           WhatsApp
         </a>
       </div>
+      <details>
+        <summary>183'ü ararsam ne olur?</summary>
+        <p>Seni dinler, ne yapabileceğini ve nereden destek alabileceğini anlatırlar. Kürtçe ve Arapça bilen görevliler de var.</p>
+        <p>Durumu acil görürlerse bulunduğun ildeki ekibe, polise ya da jandarmaya haber verebilirler.</p>
+      </details>
     </li>
 
     <li class="line">
@@ -188,9 +235,9 @@
 
     <li class="line">
       <h2>Mor Çatı</h2>
-      <p>Bağımsız kadın dayanışması. Danışmanlık ve sığınak desteği verir.</p>
+      <p>Bağımsız kadın dayanışması. Danışmanlık ve sığınak desteği verir. Hafta içi 10.00-16.30 arası arayabilirsin.</p>
       <div class="actions">
-        <a class="act ghost" href="tel:+902122925231">
+        <a class="act ghost" href="tel:+902122925232">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
           Ara
         </a>
@@ -202,8 +249,21 @@
     </li>
   </ul>
 
+  <details class="friend">
+    <summary>Bir arkadaşın için mi buradasın?</summary>
+    <ul>
+      <li>Ona inan, sözünü kesmeden dinle.</li>
+      <li>"Neden ayrılmıyorsun?" diye sorma. Suç onda değil.</li>
+      <li>Kararı ona bırak. İsterse ararken yanında ol.</li>
+      <li>Şiddet uygulayan kişiyle konuşmaya çalışma, ikinizi de tehlikeye atabilir.</li>
+      <li>O an tehlikedeyse 112'yi ara.</li>
+    </ul>
+  </details>
+
+  <a class="more" href="saglik.html"><span>Kadın sağlığı bilgileri</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+
   <footer>
-    <p>Telefonu başkası da kullanıyorsa bu sayfayı gizli sekmede aç ya da sonra tarayıcı geçmişini sil.</p>
+    <p>Telefonuna başkası da bakıyorsa sonra tarayıcı geçmişini, arama kaydını ve WhatsApp sohbetini sil.</p>
     <p class="project">Mor Kart, İstanbul Gedik Üniversitesi gönüllülük projesi</p>
   </footer>
 </main>
